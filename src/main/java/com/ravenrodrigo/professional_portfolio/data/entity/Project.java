@@ -40,7 +40,7 @@ public class Project {
     private Owner owner;
 
     @Column(name = "screenshot")
-    private Blob screenshot;
+    private byte[] screenshot;
 
     @Column(name = "name")
     private String name;
@@ -66,7 +66,7 @@ public class Project {
     public Project() {
     }
 
-    public Project(Blob screenshot, String name, String summary, String brief, String live, String repository) {
+    public Project(byte[] screenshot, String name, String summary, String brief, String live, String repository) {
         this.screenshot = screenshot;
         this.name = name;
         this.summary = summary;
@@ -91,11 +91,11 @@ public class Project {
         this.owner = owner;
     }
 
-    public Blob getScreenshot() {
+    public byte[] getScreenshot() {
         return screenshot;
     }
 
-    public void setScreenshot(Blob screenshot) {
+    public void setScreenshot(byte[] screenshot) {
         this.screenshot = screenshot;
     }
 

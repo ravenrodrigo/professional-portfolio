@@ -15,7 +15,9 @@
  */
 package com.ravenrodrigo.professional_portfolio.service.impl;
 
+import com.ravenrodrigo.professional_portfolio.data.entity.Project;
 import com.ravenrodrigo.professional_portfolio.service.IPortfolioService;
+import com.ravenrodrigo.professional_portfolio.web.dto.ProjectCreateRequest;
 import org.springframework.stereotype.Service;
 
 /**
@@ -26,4 +28,26 @@ import org.springframework.stereotype.Service;
  */
 @Service
 public class PortfolioServiceImpl implements IPortfolioService {
+
+
+    /**
+     * A method that translate the project create request
+     * in web to database.
+     *
+     * @param projectCreateRequest - Project Create POST request.
+     * @return projectEntity
+     */
+    @Override
+    public Project translateProjectCreateRequestToDb(ProjectCreateRequest projectCreateRequest) {
+
+        Project project = new Project();
+
+        project.setName(projectCreateRequest.name());
+        project.setBrief(projectCreateRequest.summary());
+        project.setSummary(projectCreateRequest.brief());
+        project.setSummary(projectCreateRequest.live());
+        project.setRepository(projectCreateRequest.repository());
+
+        return project;
+    }
 }
